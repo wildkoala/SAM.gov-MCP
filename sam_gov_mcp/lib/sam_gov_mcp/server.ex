@@ -6,6 +6,7 @@ defmodule SamGovMcp.Server do
 
   require Logger
 
+  alias Hermes.MCP.Error
   alias SamGovMcp.Client
   alias SamGovMcp.Schema.SearchParams
 
@@ -91,7 +92,7 @@ defmodule SamGovMcp.Server do
         {:reply, format_search_response(response), frame}
 
       {:error, reason} ->
-        {:error, format_error(reason), frame}
+        {:error, Error.execution(format_error(reason)), frame}
     end
   end
 
@@ -100,7 +101,7 @@ defmodule SamGovMcp.Server do
     solnum = args[:solicitation_number]
 
     if is_nil(notice_id) and is_nil(solnum) do
-      {:error, "Either notice_id or solicitation_number is required", frame}
+      {:error, Error.execution("Either notice_id or solicitation_number is required"), frame}
     else
       api_key = Application.get_env(:sam_gov_mcp, :sam_api_key)
 
@@ -124,11 +125,11 @@ defmodule SamGovMcp.Server do
               {:reply, format_opportunity_detail(opportunity), frame}
 
             [] ->
-              {:error, "No opportunity found matching the given criteria", frame}
+              {:error, Error.execution("No opportunity found matching the given criteria"), frame}
           end
 
         {:error, reason} ->
-          {:error, format_error(reason), frame}
+          {:error, Error.execution(format_error(reason)), frame}
       end
     end
   end
@@ -161,11 +162,8 @@ defmodule SamGovMcp.Server do
       "   Active: #{opp.active || "N/A"}"
     ]
 
-    if opp.ui_link,
-      do: lines ++ ["   Link: #{opp.ui_link}"],
-      else:
-        lines
-        |> Enum.join("\n")
+    lines = if opp.ui_link, do: lines ++ ["   Link: #{opp.ui_link}"], else: lines
+    Enum.join(lines, "\n")
   end
 
   defp format_opportunity_detail(opp) do

@@ -93,6 +93,29 @@ defmodule SamGovMcp.ClientTest do
       assert {:error, {:request_failed, _}} = Client.search(default_params())
     end
 
+    test "decodes binary JSON body on 200", %{bypass: bypass} do
+      response_body = SamGovMcp.Fixtures.sample_empty_response_json()
+
+      Bypass.expect_once(bypass, "GET", "/opportunities/v2/search", fn conn ->
+        conn
+        |> Plug.Conn.put_resp_content_type("text/plain")
+        |> Plug.Conn.resp(200, Jason.encode!(response_body))
+      end)
+
+      assert {:ok, response} = Client.search(default_params())
+      assert response.total_records == 0
+    end
+
+    test "returns :invalid_json on non-JSON binary body", %{bypass: bypass} do
+      Bypass.expect_once(bypass, "GET", "/opportunities/v2/search", fn conn ->
+        conn
+        |> Plug.Conn.put_resp_content_type("text/plain")
+        |> Plug.Conn.resp(200, "not json at all")
+      end)
+
+      assert {:error, :invalid_json} = Client.search(default_params())
+    end
+
     test "sends correct query parameters", %{bypass: bypass} do
       Bypass.expect_once(bypass, "GET", "/opportunities/v2/search", fn conn ->
         conn = Plug.Conn.fetch_query_params(conn)

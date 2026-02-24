@@ -11,7 +11,27 @@ defmodule SamGovMcp.Client do
     base_url = Application.fetch_env!(:sam_gov_mcp, :sam_api_base_url)
     query_params = SearchParams.to_query_params(params)
 
-    case Req.get(base_url, params: query_params, retry: false) do
+    opts =
+      if String.starts_with?(base_url, "https") do
+        [
+          params: query_params,
+          retry: false,
+          connect_options: [
+            transport_opts: [
+              versions: [:"tlsv1.2"],
+              verify: :verify_peer,
+              cacerts: :public_key.cacerts_get(),
+              customize_hostname_check: [
+                match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+              ]
+            ]
+          ]
+        ]
+      else
+        [params: query_params, retry: false]
+      end
+
+    case Req.get(base_url, opts) do
       {:ok, %Req.Response{status: 200, body: body}} when is_map(body) ->
         {:ok, SearchResponse.from_api(body)}
 

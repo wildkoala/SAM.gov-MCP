@@ -1,0 +1,114 @@
+Request Parameters that API accepts,Description,Data Type,Applicable Versions
+totalRecords,Total number of records for the search,Number,v2
+limit,Limit entered by a user while making the request i.e. total number of records that user wished to retrieve per page,Number,v2
+offset,Page index specified by a user. Default offset starts with 0 if user does not provide any offset in the request,Number,v2
+title,Opportunity Title,String,v2
+solicitationNumber,Solicitation Number,String,v2
+fullParentPathName,Names of all organizations notice is associated with,String,v2
+fullParentPathCode,Codes of all organizations notice is associated with,String,v2
+department,Department (L1),String,v2 - Deprecated
+subtier,Sub-Tier (L2),String,v2 - Deprecated
+office,Office (L3),String,v2 - Deprecated
+postedDate,"Opportunity Posted Date
+YYYY-MM-DD HH:MM:SS",String,v2
+type,Opportunity current type,String,v2
+baseType,Opportunity original type,String,v2
+archiveType,Archive Type,String,v2
+archiveDate,Archived Date,String,v2
+setAside,Set Aside Description,String,v2
+setAsideCode,Set Aside Code,String,v2
+reponseDeadLine,Response Deadline Date,String,v2
+naicsCode,NAICS Code. This code is maximum of 6 digits,String,v2
+classificationCode,Classification Code,String,v2
+active,"If Active = Yes, then the opportunity is active, if No, then opportunity is Archived",String,v2
+data.award,"Award Information (If Available):
+Award amount
+Awardee
+Award date
+Award Number",JSON Object,v2
+data.award.number,Award Number,String,v2
+data.award.amount,Award Amount,Number,v2
+data.award.date,Award Date,Date and Time,v2
+data.award.awardee,"Name
+Location
+ueiSAM",JSON Object,v2
+data.award.awardee.name,Awardee Name,String,v2
+data.award.awardee.ueiSAM,"Unique Entity Identifier SAM - Allow 12 digit value, alphanumeric
+Example: ueiSAM=025114695AST",String,v2
+"data.award.awardee.location.
+streetAddress",Awardee Street Address 1,String,v2
+"data.award.awardee.location.
+streetAddress2",Awardee Street Address 2,String,v2
+"data.award.awardee.location.
+city",Awardee City,JSON Object,v2
+"data.award.awardee.location.
+city.code",Awardee City Code,String,v2
+"data.award.awardee.location.
+city.name",Awardee City Name,String,v2
+"data.award.awardee.location.
+state",Awardee State,JSON Object,v2
+"data.award.awardee.location.
+state.code",Awardee State Code,String,v2
+"data.award.awardee.location.
+state.name",Awardee State Name,String,v2
+"data.award.awardee.location.
+country",Awardee Country,JSON Object,v2
+"data.award.awardee.location.
+country.code",Awardee Country Code,String,v2
+"data.award.awardee.location.
+country.name",Awardee Country Name,String,v2
+"data.award.awardee.location.
+zip",Awardee Zip,String,v2
+pointofContact,"Point of Contact Information. It can have below fields if available:
+Fax
+Type
+Email
+Phone
+Title
+Full name",JSON Array,
+data.pointOfContact.type,Point of Contact Type,String,v2
+data.pointOfContact.title,Point of Contact Title,String,v2
+data.pointOfContact.fullname,Point of Contact Full Name,String,v2
+data.pointOfContact.email,Point of Contact Email,String,v2
+data.pointOfContact.phone,Point of Contact Phone,String,v2
+data.pointOfContact.fax,Point of Contact Fax,String,v2
+description,"A link to an opportunity description.
+Note: To download the description, user should append the public API Key. If no description is available then, user is shown an error message “ Description not found”",String,v2
+data.pointOfContact.additionalInfo,"Additional Information
+Note: This field will only show if additional information is given",JSON Array,v2
+data.pointOfContact.additionalInfo.content,"Content of Additional Information
+Note: This field will only show if a text is provided for additional information",String,v2
+organizationType,Type of an organization – department/sub-tier/office,String,v2
+officeAddress,"Office Address Information. It can have below fields if available:
+City
+State
+Zip",String,v2
+data.officeAddress.city,Office Address City,String,v2
+data.officeAddress.state,Office Address State,String,v2
+data.officeAddress.zip,Office Address Zip,String,v2
+placeOfPerformance,"Place of performance information. It can have below fields if available: Street
+City
+State
+Zip",JSON Object,v2
+data.placeOfPerformance.streetAddress,Pop Address,String,v2
+data.placeOfPerformance.streetAddress2,Pop Address2,String,v2
+data.placeOfPerformance.city,JSON Object,Pop City,v2
+data.placeOfPerformance.city.code,Pop City code,String,v2
+data.placeOfPerformance.city.name,Pop City name,String,v2
+data.placeOfPerformance.city.state,JSON Object,Pop City state,v2
+data.placeOfPerformance.state.code,Pop city state code,String,v2
+data.placeOfPerformance.state.name,Pop city state name,String,v2
+data.placeOfPerformance.country,JSON Object,Pop Country,v2
+data.placeOfPerformance.country.code,Pop Country Code,String,v2
+data.placeOfPerformance.country.name,Pop Country name,String,v2
+data.placeOfPerformance.zip,Pop Country zip,String,v2
+additionalInfoLink,Any additional info link if available for the opportunity,String,v2
+uiLink,"Direct UI link to the opportunity. To view the opportunity on UI, user must have either a contracting officer or a Contracting Specialist role. If user hits the link without logging in, user is directed to 404 not found page",String,v2
+links,"Every record in a response has this links array consisting of:
+rel: self
+href: link to the specific opportunity itself. User should provide an API key to access the opportunity directly
+
+Also, every response has a master links array consisting of:
+rel: self
+href: link to the actual request. User should provide an API key to access the request",Array,v2
+resourceLinks,Direct URL to download attachments in the opportunity,Array of Strings,v2

@@ -1,0 +1,62 @@
+[tools]
+erlang = "28.3.1"
+elixir = "1.19.5-otp-28"
+
+[env]
+MIX_ENV = "dev"
+
+[tasks.setup]
+description = "Install dependencies and compile"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix deps.get && mix compile"
+
+[tasks.server]
+description = "Start the MCP server"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix run --no-halt"
+
+[tasks.test]
+description = "Run the test suite"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix test"
+[tasks.test.env]
+MIX_ENV = "test"
+
+[tasks.quality]
+description = "Run all code quality checks (format, credo, sobelow, dialyzer)"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix quality"
+
+[tasks.format]
+description = "Format code"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix format"
+
+[tasks.lint]
+description = "Run credo linter"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix credo --strict"
+
+[tasks.coverage]
+description = "Run tests with coverage"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix coveralls.html"
+[tasks.coverage.env]
+MIX_ENV = "test"
+
+[tasks.dialyzer]
+description = "Run dialyzer for static analysis"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "mix dialyzer"
+
+[tasks.precommit]
+description = "Run all quality checks, tests, and enforce 100% code coverage"
+dir = "{{config_root}}/sam_gov_mcp"
+run = ["mix quality", "mix coveralls"]
+[tasks.precommit.env]
+MIX_ENV = "test"
+
+[tasks.iex]
+description = "Start an interactive Elixir shell with the app loaded"
+dir = "{{config_root}}/sam_gov_mcp"
+run = "iex -S mix"

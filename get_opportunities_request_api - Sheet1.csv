@@ -1,0 +1,45 @@
+api_key,Public Key of users,Yes,String,v2
+ptype,"Procurement Type. Below are the available Procurement Types:
+u= Justification (J&A)
+p = Pre solicitation
+a = Award Notice
+r = Sources Sought
+s = Special Notice
+o = Solicitation
+g = Sale of Surplus Property
+k = Combined Synopsis/Solicitation
+i = Intent to Bundle Requirements (DoD-Funded)
+
+Note: Below services are now retired:
+f = Foreign Government Standard
+l = Fair Opportunity / Limited Sources
+
+Use Justification (u) instead of fair Opportunity",No,String,v2
+solnum,Solicitation Number,No,String,v2
+noticeid,Notice ID,No,String,v2
+title,Title,No,String,v2
+postedFrom,"Posted date From
+Format must be MM/dd/yyyy
+Note: Date range between Posted Date From and To is 1 year",Yes,String,v2
+postedTo,"Posted date To Format must be MM/dd/yyyy
+Note: Date range between Posted Date From and To is 1 year",Yes,String,v2
+deptname,Department Name (L1),No,String,v2 - Deprecated
+subtier,Agency Name (L2),No,String,v2 - Deprecated
+state,Place of Performance (State),No,String,v2
+status (Coming Soon),"Status of the opportunity
+Accepts following: active, inactive, archived, cancelled, deleted",No,String,v2
+zip,Place of Performance (Zip code),No,String,v2
+organizationCode,Code of associated organization,No,string,v2
+organizationName,"Name of associated organization. This Request Parameter can be used to filter the dataset by Department Name or Subtier Name
+Note: General Search can be performed",No,String,v2
+typeOfSetAside,Refer Set-Aside Value Section,No,String,v2
+typeOfSetAsideDescription,Set Aside code Description. See above descriptions mentioned against each of the Set Aside Code,No,String,v2
+ncode,NAICS Code. This code is maximum of 6 digits,No,String,v2
+ccode,Classification Code,No,String,v2
+rdlfrom,"Response Deadline date. Format must be MM/dd/yyyy
+Note: If response date From & To is provided, then the date range is 1 year",No,String,v2
+rdlto,"Response Deadline date. Format must be MM/dd/yyyy
+Note: If response date From & To is provided, then the date range is 1 year",No,String,v2
+limit,"Total number of records to be retrieved per page. This field must be a number
+Max Value = 1000. Default limit value is 1.",No,Int,v2
+offset,Indicates the page index. Default offset starts with 0,No,Int,v2
